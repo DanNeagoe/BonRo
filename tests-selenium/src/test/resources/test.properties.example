@@ -1,0 +1,8 @@
+# Sablon de configurare pentru testele care necesita un cont real Firebase.
+#
+# COPIAZA acest fisier in acelasi folder sub numele "test.properties"
+# si completeaza cu credentialele unui cont de test creat in
+# Firebase Authentication. Fisierul test.properties NU se versioneaza.
+
+test.user.email=cont-test@email.com
+test.user.password=parola-reala

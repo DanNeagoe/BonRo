@@ -1,0 +1,3 @@
+/* AuthLayout folosește aceleași stiluri comune ca paginile de autentificare.
+   Sursa unică e AuthCommon.scss (evită dublarea/conflictul .authShell/.authMain). */
+@use "./AuthCommon.scss" as *;

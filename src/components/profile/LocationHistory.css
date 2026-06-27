@@ -1,0 +1,75 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Istoric raportări locație (afișat în popup-ul de raportare) — design system.
+   Greutăți ≤ 600, accent semantic roșu (raportări), suprafețe solide.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.lh {
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.lh--empty { margin-bottom: 10px; padding: 10px 12px; }
+
+.lh-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.lh-head--dense { align-items: center; gap: 8px; }
+.lh-head__title { font-weight: 600; font-size: 14px; color: var(--danger); }
+.lh-head__desc { margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+.lh-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
+.lh-stat {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  min-width: 0;
+}
+.lh-stat__label { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+.lh-stat__value { margin-top: 4px; font-size: 18px; font-weight: 600; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.lh-stat__value--danger { color: var(--danger); }
+.lh-stat__hint { margin-top: 3px; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+
+.lh-chart-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+.lh-chart { height: 90px; }
+
+.lh-skel { height: 36px; margin-top: 12px; border-radius: var(--radius-md); background: var(--panel); }
+
+/* Buton sesizare ANAF */
+.lh-anaf {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--primary-text);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
+  white-space: nowrap;
+}
+.lh-anaf:hover { transform: translateY(-1px); box-shadow: var(--shadow-float); }
+.lh-anaf--compact { width: auto; min-width: 112px; margin-top: 0; padding: 7px 12px; font-size: 12px; flex-shrink: 0; }
+.lh-anaf--copied { background: var(--success); }
+
+.lh-anaf-note { margin-top: 6px; font-size: 11px; color: var(--muted); font-weight: 500; text-align: center; line-height: 1.45; }
+.lh-anaf-note a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.lh-anaf-note a:hover { text-decoration: underline; }
+
+/* Tooltip grafic */
+.lh-tooltip {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-float);
+}
+.lh-tooltip__label { color: var(--muted); font-size: 11px; font-weight: 500; }

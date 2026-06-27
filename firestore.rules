@@ -1,0 +1,95 @@
+rules_version = '2';
+
+// Reguli de securitate Firestore.
+// IMPORTANT: testează cu emulatorul (firebase emulators:start) sau pe un proiect de
+// test înainte de `firebase deploy --only firestore:rules`.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Admin = email din lista ADMIN_EMAILS (ține sincron cu src/constants/adminEmails.js)
+    // SAU un document existent în colecția /admins.
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email in [
+          'admin@bonefiscal.ro',
+          'superadmin@bonefiscal.ro'
+        ]
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Profiluri de utilizator — conțin email (date personale): doar proprietarul sau adminul.
+    match /users/{uid} {
+      allow read:           if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) || isAdmin();
+      allow delete:         if isAdmin();
+    }
+
+    // Lista de administratori — nu se scrie din client (doar din consolă / Admin SDK).
+    match /admins/{uid} {
+      allow read:  if isSignedIn();
+      allow write: if false;
+    }
+
+    // Coduri de verificare email — exclusiv server (Admin SDK ignoră aceste reguli).
+    match /verificationCodes/{id} {
+      allow read, write: if false;
+    }
+
+    // Bonuri scanate — creează doar proprietarul; citirea (inclusiv verificarea de
+    // duplicat) e permisă utilizatorilor autentificați; modificarea/ștergerea, doar adminul.
+    match /receipts/{id} {
+      allow read:           if isSignedIn();
+      allow create:         if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Clasament anual — public la citire; fiecare utilizator își scrie doar propriul rând.
+    match /leaderboards/{year}/users/{uid} {
+      allow read:  if true;
+      allow write: if isOwner(uid) || isAdmin();
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // NOTĂ DE SECURITATE
+    // Colecțiile de mai jos sunt scrise direct din client, inclusiv din fluxul de
+    // votare prin email care este ANONIM (fără autentificare) și din curățarea
+    // locațiilor închise. De aceea regulile permit scriere/ștergere fără auth —
+    // altfel s-ar bloca votarea și curățarea. Pentru o securizare completă, aceste
+    // scrieri ar trebui mutate în Cloud Functions (vot validat server-side), iar
+    // regulile restrânse corespunzător.
+    // ─────────────────────────────────────────────────────────────────────────
+
+    match /locations/{id} {
+      allow read:           if true;
+      allow create, update: if true;
+      allow delete:         if true; // curățarea locațiilor închise rulează din client
+    }
+
+    match /votes/{id} {
+      allow read:                   if true;
+      allow create, update, delete: if true; // votare anonimă prin email + curățare
+    }
+
+    match /userVotes/{id} {
+      allow read:   if true;
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if true; // curățarea locațiilor închise rulează din client
+    }
+
+    // Orice altă cale: refuzată implicit.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

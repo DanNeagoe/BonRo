@@ -1,0 +1,61 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Clasament — aliniat la design system (vezi Statistics.css / App.css).
+   Greutăți ≤ 600, scoruri cu tabular-nums, suprafețe solide.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Mini-listă top 3 din card */
+.lb-mini {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+/* Rând generic */
+.lb-row {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-md);
+}
+.lb-row--mini  { grid-template-columns: 26px 1fr 56px; padding: 8px 10px; }
+.lb-row--modal { grid-template-columns: 44px 1fr 64px 110px; padding: 12px; border: 1px solid var(--border); }
+.lb-row--me     { background: rgba(13, 12, 10, 0.05); }
+.lb-row--appended { margin-top: 6px; }
+
+.lb-rank {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--placeholder);
+  font-variant-numeric: tabular-nums;
+}
+.lb-row--modal .lb-rank { font-size: 15px; }
+
+.lb-name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-score {
+  text-align: right;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Modal */
+.lb-subtitle { margin-top: 4px; color: var(--muted); font-size: 13.5px; }
+.lb-list { display: grid; gap: 8px; }
+.lb-empty { color: var(--muted); font-size: 13.5px; }
+
+/* Linia „locul tău" din card */
+.lb-mystat { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.lb-mystat b { color: var(--text); font-weight: 600; }
+
+.lb-actions { margin-top: 12px; display: grid; gap: 10px; }

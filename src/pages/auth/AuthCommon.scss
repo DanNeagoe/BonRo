@@ -1,0 +1,266 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Stiluri comune pentru paginile de autentificare (login / sign-up / resetare).
+   Aliniate la design system-ul aplicației (tokeni din index.css).
+   NB: .authShell (min-height: 100dvh + fundal) și .authMain (display: grid +
+   place-items: center) sunt mecanismul de centrare descris în lucrare — păstrat.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.authShell {
+  min-height: 100dvh;
+  padding: 18px;
+  position: relative;
+  background: var(--bg);
+}
+
+.authHomeBtn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), border-color 150ms var(--ease);
+
+  &:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-float);
+    transform: translateY(-1px);
+  }
+  &:active { transform: translateY(0) scale(0.99); }
+}
+
+.authMain {
+  min-height: calc(100dvh - 36px);
+  display: grid;
+  place-items: center;
+  padding: 56px 0 32px;
+}
+
+/* ── Card ──────────────────────────────────────────────────────────────────── */
+.authCard {
+  width: min(440px, 100%);
+  padding: 30px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-float);
+  animation: auth-in 320ms var(--ease) both;
+}
+
+@keyframes auth-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0);   }
+}
+
+/* ── Brand mark (în capul cardului) ────────────────────────────────────────── */
+.authBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: var(--primary-text);
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+}
+
+.authCard__header { margin-bottom: 18px; }
+
+.authCard__title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  font-size: clamp(24px, 4vw, 30px);
+  color: var(--text);
+  line-height: 1.12;
+}
+
+.authCard__subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* ── Câmpuri ───────────────────────────────────────────────────────────────── */
+.authField {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+
+  label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    letter-spacing: 0.01em;
+  }
+
+  input {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    outline: none;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--text);
+    transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
+
+    &::placeholder { color: var(--placeholder); }
+
+    &:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 2px rgba(13, 12, 10, 0.10);
+    }
+  }
+}
+
+/* ── Buton principal ───────────────────────────────────────────────────────── */
+.authPrimaryBtn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), opacity 150ms var(--ease);
+
+  &:hover { transform: translateY(-1px); box-shadow: var(--shadow-float); }
+  &:active { transform: translateY(0) scale(0.99); box-shadow: var(--shadow-btn); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+}
+
+/* ── Linkuri ───────────────────────────────────────────────────────────────── */
+.authLinks {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  a {
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 150ms var(--ease);
+
+    &:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+  }
+}
+
+.authLinks--single { justify-content: center; }
+
+/* ── Mesaje ────────────────────────────────────────────────────────────────── */
+.authError {
+  margin-top: 14px;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.22);
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.authInfo {
+  margin-top: 14px;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(45, 122, 79, 0.08);
+  border: 1px solid rgba(45, 122, 79, 0.22);
+  color: var(--success);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ── Indiciu sub câmp (ex. reguli nume) ────────────────────────────────────── */
+.authHint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── Checklist cerințe parolă ──────────────────────────────────────────────── */
+.authReqs {
+  margin-top: 12px;
+  display: grid;
+  gap: 7px;
+}
+
+.authReq {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 150ms var(--ease);
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    color: transparent;
+    transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+
+  &--met {
+    color: var(--success);
+
+    .authReq__icon {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+  }
+}
+
+/* ── Mobil ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .authCard {
+    padding: 22px;
+    border-radius: var(--radius-lg);
+  }
+  .authCard__title { font-size: 24px; }
+  .authMain { padding-top: 64px; }
+}

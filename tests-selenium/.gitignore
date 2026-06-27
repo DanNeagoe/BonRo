@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# Selenium Manager cache (drivere descarcate automat)
+.cache/
+
+# Credentiale locale de test (nu se versioneaza; vezi test.properties.example)
+src/test/resources/test.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/

@@ -1,0 +1,92 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Scanare bonuri + progres — aliniat la design system (index.css / App.css).
+   Greutăți ≤ 600, suprafețe solide, fără culori Tailwind, radius pe scară.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Modal scanare ─────────────────────────────────────────────────────────── */
+.rc-sub { margin-top: 6px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+.rc-camera {
+  margin-top: 14px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.rc-camera__hint { padding: 14px; color: var(--muted); font-weight: 500; font-size: 13px; }
+
+.rc-alert {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.rc-alert--ok {
+  background: rgba(45, 122, 79, 0.08);
+  border: 1px solid rgba(45, 122, 79, 0.20);
+  color: var(--success);
+}
+.rc-alert--err {
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.20);
+  color: var(--danger);
+}
+
+.rc-row { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+.rc-row--end { justify-content: flex-end; }
+
+.rc-note { margin-top: 10px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+/* ── Progres + badge-uri ───────────────────────────────────────────────────── */
+.rp { margin-top: 12px; }
+
+.rp-bar {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: rgba(13, 12, 10, 0.08);
+  overflow: hidden;
+}
+.rp-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  transition: width 400ms var(--ease);
+}
+
+.rp-caption { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+
+.rp-badges {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.rp-badge {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  padding: 10px 8px;
+  cursor: not-allowed;
+  opacity: 0.6;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-family: inherit;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 150ms var(--ease);
+}
+.rp-badge--unlocked {
+  cursor: pointer;
+  opacity: 1;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--success);
+}
+.rp-badge--unlocked:hover { transform: translateY(-2px); box-shadow: var(--shadow-float); }
+.rp-badge__n { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.rp-badge__state { display: grid; place-items: center; color: var(--placeholder); }
+.rp-badge--unlocked .rp-badge__state { color: var(--success); }
+
+.rp-hint { margin-top: 8px; font-size: 12px; color: var(--muted); }

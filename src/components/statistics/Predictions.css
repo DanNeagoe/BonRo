@@ -1,0 +1,89 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Predictor risc — aliniat la design system (vezi Statistics.css / index.css).
+   Accent semantic UNIC (--risk) setat dinamic per rezultat; greutăți ≤ 600;
+   scorul-erou în Fraunces 300.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.pred { color: var(--text); }
+
+.pred-head { margin-bottom: 18px; }
+.pred-head .card__text { margin-top: 6px; }
+
+/* Câmpuri */
+.pred-fields { display: grid; gap: 12px; margin-bottom: 22px; }
+.pred-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.pred-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(13, 12, 10, 0.08); }
+
+/* Card rezultat — accent semantic unic via --risk / --risk-tint */
+.pred-result {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: var(--risk-tint);
+  border: 1px solid var(--risk);
+  box-shadow: var(--shadow);
+}
+.pred-result__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.pred-result__score {
+  margin-top: 8px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--risk);
+  font-variant-numeric: tabular-nums;
+}
+.pred-result__score span {
+  font-size: 22px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.pred-result__badge {
+  margin-top: 14px;
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  background: var(--risk);
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+.pred-result__note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Stare goală */
+.pred-empty {
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}

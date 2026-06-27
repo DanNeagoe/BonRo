@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+firebase-debug.log*
+vite-*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Local/private tool state
+.agents/
+.claude/
+.codex/
+.firebase/
+
+# Selenium local credentials
+tests-selenium/src/test/resources/test.properties
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env*
+!.env.example
+functions/.env
+
+# Firebase project binding is local/private for this public template.
+.firebaserc
+
+# Private deployment / AI backend notes
+docs/AWS_CHATBOT_RUNBOOK.md
